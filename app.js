@@ -59,7 +59,7 @@ document.addEventListener('keydown', function(event){
     let pressedkey = event.key.toUpperCase()
 
     if (pressedkey.length === 1 && pressedkey >= 'A' && pressedkey <= 'Z'){
-        guess(pressedkey);
+        guess(pressedkey)
     }
 
     TheLetters.forEach(function(item){
@@ -181,16 +181,16 @@ function resetGame() {
     startGame()
 }
 
-
+// start music on first user interaction to bypass browser autoplay restrictions
 function startmusic() {
-    word = random(Words)
-    LettersArray = word.split('')
-    output()
-    console.log("The Secret words is: " + word) 
-    backgroundMusic.play()
+    backgroundMusic.play().catch(function (error) {
+        console.log("Audio play failed:", error)
+    })
+    document.removeEventListener('click', startmusic)
+    document.removeEventListener('keydown', startmusic)
 }
 
-
-startmusic()
+document.addEventListener('click', startmusic)
+document.addEventListener('keydown', startmusic)
 
 startGame()
